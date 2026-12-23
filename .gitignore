@@ -1,0 +1,9 @@
+classes/
+dex/
+*.jar
+*.zip
+*.apk
+*.idsig
+*.keystore
+*.jks
+local.properties
