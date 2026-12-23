@@ -16,9 +16,10 @@ Invoke-BuildStep jar cf code.jar -C classes .
 Invoke-BuildStep d8.bat --release --min-api 26 --lib $jar --output dex code.jar
 Invoke-BuildStep aapt2 compile --dir res -o resources.zip
 Invoke-BuildStep aapt2 link resources.zip -I $jar --manifest AndroidManifest.xml -o base.apk
-Invoke-BuildStep jar uf base.apk -C dex classes.dex
+Invoke-BuildStep jar uf base.apk LICENSE ICON-LICENSE.txt -C dex classes.dex
 Invoke-BuildStep zipalign -f 4 base.apk aligned.apk
 Invoke-BuildStep apksigner.bat sign --ks "$env:USERPROFILE\.android\debug.keystore" --ks-pass pass:android --ks-key-alias androiddebugkey --out FloatLite.apk aligned.apk
 Invoke-BuildStep apksigner.bat verify FloatLite.apk
 Get-Item FloatLite.apk | Select-Object Length
+
 
